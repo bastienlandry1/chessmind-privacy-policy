@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Comment Mémo Bistro utilise et conserve les données du jeu. How Mémo Bistro handles your game data.">
+<title>Mémo Bistro · Confidentialité / Privacy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23a1242a'/%3E%3Cpath fill='%23ffefc4' d='M12 21H45V34Q44 46 28 46Q13 46 12 34Z M10 49H50V53H10Z'/%3E%3Cpath fill='none' stroke='%23ffefc4' stroke-width='5' d='M41 24H49A7 7 0 0 1 49 38H41'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#39221d;--red:#99242b;--green:#204f43;--wheat:#debd89;--butter:#fff4d9;--cream:#fffdf6}
+body{margin:0;background:#fff3d8;color:var(--ink);font:17px/1.62 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.edge{position:absolute;top:0}
+.stripe{height:30px;background:repeating-linear-gradient(90deg,#a52b2e 0 46px,#ffe4aa 46px 92px);mask:radial-gradient(23px at 50% 7px,#000 99%,transparent) 0 0/46px 30px,linear-gradient(#000 0 0) 0 0/100% 8px no-repeat}
+.wrap{width:min(1040px,91vw);margin:auto}
+nav,header,footer{display:flex;align-items:center;justify-content:space-between;gap:22px}
+nav{flex-wrap:wrap;padding:29px 0 23px;border-bottom:2px dashed #d2ae786b}
+.mark{font:italic 900 30px/1.1 Georgia,serif;letter-spacing:-.05em;color:var(--red)}
+.lang{display:flex;gap:4px;padding:4px;background:#ffe8b3;border-radius:28px}
+.lang a{padding:9px 16px;min-height:42px;border-radius:22px;text-decoration:none;font-size:15px;line-height:24px;color:var(--ink)}
+a{font-weight:680;overflow-wrap:anywhere;color:var(--green);text-decoration-thickness:1.5px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:3px}
+a:focus-visible{outline:3px solid #c55d13;outline-offset:4px}
+#en:not(:target)~.wrap .lang [href="#fr"],#en:target~.wrap .lang [href="#en"]{background:var(--green);color:white}
+#en:not(:target)~.wrap .english,#en:target~.wrap .french{display:none}
+header{padding:43px 0 36px}
+header .txt{flex:1}
+.kicker,time{font-size:.87rem;font-weight:650;color:#715345}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;text-wrap:balance;color:var(--red)}
+h1{font-size:clamp(2.4rem,5.15vw,4.35rem);line-height:1.035;letter-spacing:-.048em;margin:9px 0 18px;max-width:770px}
+header p{font-size:clamp(1.05rem,2vw,1.3rem);max-width:660px;line-height:1.5;font-weight:530}
+.mug{display:block;width:185px;flex-shrink:0;transform:rotate(-6deg)}
+.paper{border:1px solid #ecd7ad;background:var(--cream);border-radius:24px;box-shadow:0 6px 0 #f1debb;padding:10px clamp(20px,4vw,47px)}
+section{padding:30px 0;display:grid;grid-template-columns: minmax(155px,26%) 1fr;gap:4%}
+section+section{border-top:2px dashed #e7d6b7}
+h2{font-size:clamp(1.27rem,2.1vw,1.61rem);line-height:1.17;letter-spacing:-.022em}
+h2::before{display:block;color:#9c572d;font:770 13px/1.25 system-ui,sans-serif;letter-spacing:.1em;margin-bottom:8px;content:attr(data-n)}
+p+p{margin-top:12px}
+strong{font-weight:720}
+aside{background:var(--green);color:#fff7df;border-radius:21px;padding:27px clamp(20px,4vw,45px);margin-top:28px}
+aside h2{color:#ffdc81;margin-bottom:11px}
+aside a{color:white}
+footer{padding:28px 4px 38px;flex-wrap:wrap;font-size:.88rem;color:#70483d}
+@media(max-width:730px){header{position:relative;padding:28px 0 24px}.mug{width:93px;position:absolute;right:5px;top:23px}
+h1{max-width:72%;font-size:clamp(2rem,7.5vw,3rem)}section{display:block;padding:24px 0}h2{margin-bottom:13px}h2::before{display:inline;margin-right:10px}
+nav{gap:12px;padding:21px 0 17px}.lang a{font-size:14px;padding:9px 12px}.mark{font-size:25px}body{font-size:16px}footer{gap:12px}}
+@media(max-width:430px){.mark{font-size:23px}.lang a{padding:9px 8px;font-size:13px}.mug{width:71px;top:48px}h1{max-width:79%;font-size:clamp(1.75rem,7.8vw,2.25rem)}.kicker,time{font-size:13px}.paper{padding:2px 19px}}
+@media(max-width:360px){.mug{display:none}h1{max-width:100%}nav{justify-content:center}}
+@media print{body{font-size:10pt;background:white}nav,.stripe,.mug,footer{display:none}header{padding:8px 0 15px}h1{font-size:23pt}.wrap{width:100%}.paper,aside{box-shadow:none;background:white;color:#211;padding:0;border:0}section{display:block;break-inside:avoid;padding:12px 0}h2,aside h2{color:#421;font-size:14pt;margin:0 0 5px}h2::before{display:none}aside a{color:#142}aside{break-inside:avoid}header p{font-size:11pt}}
+</style>
+</head>
+<body>
+<span id="fr" class="edge"></span><span id="en" class="edge"></span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="coffee" viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="95" fill="#ffda83"/><circle cx="100" cy="100" r="85" fill="none" stroke="#fff4d7" stroke-width="3" stroke-dasharray="4 7"/>
+<ellipse cx="104" cy="151" rx="60" ry="9" fill="#c36b34"/><path d="M37 134H163Q155 155 100 155Q46 155 37 134" fill="#a2282e"/><ellipse cx="100" cy="134" rx="63" ry="11" fill="#fff9e6"/>
+<path d="M140 85Q182 75 164 106Q157 119 134 117" fill="none" stroke="#fffbe9" stroke-width="11" stroke-linecap="round"/>
+<path d="M47 76H148Q147 139 98 139Q50 139 47 76" fill="#fffbed"/><ellipse cx="97.5" cy="76" rx="50.5" ry="15" fill="#fffae7"/>
+<ellipse cx="98" cy="77" rx="42" ry="10" fill="#703822"/><path d="M70 77Q93 66 122 76Q88 73 70 77" fill="#c88a56"/>
+<path d="M98 123Q67 105 85 98Q94 94 98 102Q106 91 115 100Q125 111 98 123" fill="#aa2e32"/>
+<path d="M85 54Q72 44 87 30 M105 51Q116 43 108 35" fill="none" stroke="#fffdf3" stroke-width="7" stroke-linecap="round"/>
+</symbol></svg>
+<div class="stripe"></div>
+<div class="wrap">
+<nav aria-label="Langue / Language"><div class="mark">Mémo Bistro</div>
+<div class="lang"><a href="#fr" lang="fr" hreflang="fr">Français</a><a href="#en" lang="en" hreflang="en">English</a></div></nav>
+<main>
+<article class="french" lang="fr">
+<header><div class="txt"><time datetime="2026-12-16">Mise à jour le 16 décembre 2026</time>
+<h1>Politique de confidentialité</h1>
+<p>Vous pouvez jouer sans créer de compte. Mémo Bistro garde vos profils et vos résultats sur votre appareil. Le jeu fonctionne hors connexion.</p></div>
+<svg class="mug" aria-hidden="true" viewBox="0 0 200 200"><use href="#coffee"/></svg></header>
+<div class="paper">
+<section><h2 data-n="01">Votre partie</h2><div>
+<p>Pour retrouver votre partie, le jeu enregistre jusqu’à quatre profils locaux avec le nom facultatif choisi, les langues, les réglages, les scores, les erreurs, les récompenses et le service en cours. Au premier lancement, la langue de l’appareil aide à choisir une langue d’affichage.</p>
+<p>Ces données servent à faire fonctionner le jeu et à personnaliser les exercices. Elles ne sont pas envoyées à un serveur Mémo Bistro. Le jeu ne contient ni publicité, ni outil de suivi publicitaire, ni service d’analyse d’audience tiers. Les voix de synthèse sont préenregistrées. Le jeu n’utilise pas le microphone.</p>
+</div></section>
+<section><h2 data-n="02">Transférer ou effacer vos données</h2><div>
+<p>Vous pouvez changer le nom de votre profil. Dans <strong>Transférer</strong>, « Copier mon code » place dans le presse-papiers un code contenant le profil, sa progression et ses réglages. Il exclut le service en cours et les achats. « Coller un code » lit le presse-papiers à votre demande. Gardez ce code privé.</p>
+<p>Les sauvegardes locales, y compris les copies de secours, restent sur l’appareil jusqu’à leur remplacement ou leur suppression. Pour tout effacer, supprimez l’app et ses données depuis les réglages de l’appareil. Sur iOS, choisissez « Supprimer l’app ». Les sauvegardes du système et les copies que vous avez partagées se gèrent séparément.</p>
+</div></section>
+<section><h2 data-n="03">Le voyage complet</h2><div>
+<p>Sur les versions proposant un achat, le jeu peut contacter la boutique pour afficher le prix, traiter un achat, vérifier ou restaurer l’accès. La boutique gère le paiement. Le jeu vérifie la transaction et conserve localement l’état du déblocage, sans recevoir votre numéro de carte.</p>
+<p>Effacer le jeu ne supprime pas l’historique de la boutique. Consultez les règles de <a href="https://www.apple.com/legal/privacy/data/fr/app-store/">l’App Store</a> ou de <a href="https://policies.google.com/privacy?hl=fr">Google</a>, selon votre appareil.</p>
+</div></section>
+<section><h2 data-n="04">Diagnostic facultatif</h2><div>
+<p>Le journal local est désactivé par défaut. Dans les réglages, ouvrez <strong>Diagnostic local</strong> pour l’activer ou le désactiver. Il garde en mémoire au plus 200 événements de jeu avec leur instant, leur type, la table et la place.</p>
+<p>« Copier le diagnostic » écrit un fichier local avec ces événements, la version, le niveau et le nombre qui permet de reproduire la partie, puis copie son contenu. Rien ne part automatiquement. Désactiver le journal arrête l’enregistrement de nouveaux événements. Un fichier déjà exporté peut subsister jusqu’à son remplacement ou à la suppression des données de l’app.</p>
+</div></section>
+<section><h2 data-n="05">Si vous testez une bêta</h2><div>
+<p>Avec <a href="https://www.apple.com/legal/privacy/data/fr/test-flight/">TestFlight</a>, Apple collecte automatiquement des informations d’utilisation et des rapports de plantage et les partage avec le développeur. Ils peuvent inclure votre nom et votre adresse électronique. Vous pouvez aussi envoyer un commentaire ou une capture. Ces informations servent à corriger et améliorer la bêta. Vous pouvez quitter le test dans TestFlight.</p>
+</div></section>
+<section><h2 data-n="06">Vos échanges avec nous</h2><div>
+<p>Si vous nous écrivez, l’éditeur et son prestataire de messagerie traitent votre adresse, le contenu de votre message et les pièces que vous choisissez d’envoyer. Évitez les codes de transfert, mots de passe et coordonnées bancaires.</p>
+<p>La sauvegarde et la vérification des achats permettent de fournir le service demandé. Répondre aux demandes et corriger les problèmes signalés relève de l’intérêt légitime de l’éditeur. Les échanges et les copies des signalements sont conservés le temps de résoudre et de suivre la demande, puis supprimés, sauf obligation légale ou litige en cours. Apple gère les données conservées sur sa plateforme selon ses propres règles.</p>
+</div></section>
+<section><h2 data-n="07">Cette page</h2><div>
+<p>Cette page ne dépose aucun cookie et n’intègre aucun outil de mesure d’audience. L’hébergeur <a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a> journalise les adresses IP des visites pour sécuriser le service. Sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité</a> décrit le traitement de ces informations.</p>
+</div></section>
+</div>
+<aside><h2>Vos droits et votre contact</h2>
+<p>Bastien Landry édite Mémo Bistro et est responsable des traitements décrits pour le jeu. Pour toute question ou pour exercer vos droits sur les données qu’il détient, l’adresse de contact prévue est <a href="mailto:contact@memo-bistro.fr">contact@memo-bistro.fr</a>. Cette adresse provisoire peut être indisponible. Pendant la bêta, vous pouvez aussi utiliser la fonction de retour de TestFlight pour joindre le développeur.</p>
+<p>Selon votre situation, vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données, vous opposer à leur traitement ou retirer un consentement donné. L’éditeur ne peut pas effacer à distance une sauvegarde qui reste sur votre appareil. Vous pouvez adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a> ou à votre autorité locale.</p>
+</aside>
+<footer><span>Mémo Bistro · Bastien Landry</span><a href="#fr">Retour en haut ↑</a></footer>
+</article>
+<article class="english" lang="en">
+<header><div class="txt"><time datetime="2026-12-16">Updated December 16, 2026</time>
+<h1>Privacy policy</h1>
+<p>You can play offline without creating an account. Mémo Bistro keeps your profiles and scores on your device.</p></div>
+<svg class="mug" aria-hidden="true" viewBox="0 0 200 200"><use href="#coffee"/></svg></header>
+<div class="paper">
+<section><h2 data-n="01">Your game</h2><div>
+<p>To let you pick up where you left off, the game stores up to four local profiles. Each can include an optional name, languages, settings, scores, mistakes, rewards and the current shift. The game uses your device language to choose an initial display language.</p>
+<p>This information supports gameplay and helps tailor your practice. The game does not send it to a Mémo Bistro server. The game has no ads, advertising trackers or third-party analytics. All synthetic voices are prerecorded. The game does not use your microphone.</p>
+</div></section>
+<section><h2 data-n="02">Moving or deleting your data</h2><div>
+<p>You can rename your profile. Under <strong>Transfer</strong>, “Copy my code” puts your profile, progress and settings into a code on the clipboard. The code excludes your current shift and purchases. “Paste a code” reads the clipboard when you request it. Keep this code private.</p>
+<p>Local saves and recovery copies stay on your device until replaced or deleted. To remove them, delete the app and its data in your device settings. On iOS, choose “Delete App.” Manage system backups and any copies you have shared separately.</p>
+</div></section>
+<section><h2 data-n="03">The full game</h2><div>
+<p>In versions that offer a purchase, the game may contact the store to display the price, process a purchase, check access or restore it. The store handles payment. The game verifies the transaction and saves the unlock status locally. It never receives your card number.</p>
+<p>Deleting the app does not erase the store’s purchase history. See the privacy notice for the <a href="https://www.apple.com/legal/privacy/data/en/app-store/">App Store</a> or <a href="https://policies.google.com/privacy?hl=en">Google</a>, depending on your device.</p>
+</div></section>
+<section><h2 data-n="04">Optional diagnostics</h2><div>
+<p>The local log is off by default. You can turn it on or off under <strong>Local diagnostics</strong> in Settings. It holds up to 200 gameplay events in memory, recording the time within the game, event type, table and seat.</p>
+<p>“Copy diagnostics” writes those events to a local file along with the app version, level and the number used to recreate the shift. It then copies the contents to the clipboard. Nothing is sent automatically. Turning off logging stops new entries. An exported file may remain until replaced or until you delete the app’s data.</p>
+</div></section>
+<section><h2 data-n="05">Beta testing</h2><div>
+<p>If you use <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">TestFlight</a>, Apple automatically collects usage information and crash reports and shares them with the developer. This information may include your name and email address. You may also send feedback or screenshots. These reports help fix and improve the beta. You can leave the test in TestFlight.</p>
+</div></section>
+<section><h2 data-n="06">Contacting us</h2><div>
+<p>If you contact us, the developer and the email provider process your email address, message and any attachments you choose to send. Please keep transfer codes, passwords and payment details out of your message.</p>
+<p>Saving your progress and verifying purchases allow us to provide the service you request. The developer has a legitimate interest in answering questions and fixing reported problems. Correspondence and copies of reports are kept for as long as needed to resolve and follow up on the issue, then deleted unless a legal duty or ongoing dispute requires retention. Apple’s own policies govern the information it keeps on its platform.</p>
+</div></section>
+<section><h2 data-n="07">This page</h2><div>
+<p>This page sets no cookies and uses no analytics tools. The host, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a>, logs visitor IP addresses for security. The <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a> explains how it handles this information.</p>
+</div></section>
+</div>
+<aside><h2>Your rights and contact</h2>
+<p>Bastien Landry publishes Mémo Bistro and is responsible for the game’s data processing. The contact address for questions and requests about your data is <a href="mailto:contact@memo-bistro.fr">contact@memo-bistro.fr</a>. This provisional address may be unavailable. During the beta, you can also reach the developer through TestFlight feedback.</p>
+<p>Depending on your circumstances, you may request access, correction, erasure, restriction or portability, object to processing or withdraw consent you have given. The developer cannot delete a local save remotely. You can lodge a complaint with the <a href="https://www.cnil.fr/fr/plaintes">French data protection authority (CNIL)</a> or your local authority.</p>
+</aside>
+<footer><span>Mémo Bistro · Bastien Landry</span><a href="#en">Back to top ↑</a></footer>
+</article>
+</main>
+</div>
+</body>
+</html>
