@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Aide de Mémo Bistro. Retrouver un achat, conserver une partie, comprendre la satisfaction et choisir les langues. Help and support.">
+<title>Mémo Bistro · Aide / Support</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23a1242a'/%3E%3Cpath fill='%23ffefc4' d='M12 21H45V34Q44 46 28 46Q13 46 12 34Z M10 49H50V53H10Z'/%3E%3Cpath fill='none' stroke='%23ffefc4' stroke-width='5' d='M41 24H49A7 7 0 0 1 49 38H41'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#39221d;--red:#99242b;--green:#204f43;--wheat:#debd89;--butter:#fff4d9;--cream:#fffdf6}
+body{margin:0;background:#fff3d8;color:var(--ink);font:17px/1.62 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.edge{position:absolute;top:0}
+.stripe{height:30px;background:repeating-linear-gradient(90deg,#a52b2e 0 46px,#ffe4aa 46px 92px);mask:radial-gradient(23px at 50% 7px,#000 99%,transparent) 0 0/46px 30px,linear-gradient(#000 0 0) 0 0/100% 8px no-repeat}
+.wrap{width:min(1040px,91vw);margin:auto}
+nav,header,footer{display:flex;align-items:center;justify-content:space-between;gap:22px}
+nav{flex-wrap:wrap;padding:29px 0 23px;border-bottom:2px dashed #d2ae786b}
+.mark{font:italic 900 30px/1.1 Georgia,serif;letter-spacing:-.05em;color:var(--red)}
+.lang{display:flex;gap:4px;padding:4px;background:#ffe8b3;border-radius:28px}
+.lang a{padding:9px 16px;min-height:42px;border-radius:22px;text-decoration:none;font-size:15px;line-height:24px;color:var(--ink)}
+a{font-weight:680;overflow-wrap:anywhere;color:var(--green);text-decoration-thickness:1.5px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:3px}
+a:focus-visible{outline:3px solid #c55d13;outline-offset:4px}
+header{padding:43px 0 36px}
+header .txt{flex:1}
+.kicker,time{font-size:.87rem;font-weight:650;color:#715345}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;text-wrap:balance;color:var(--red)}
+h1{font-size:clamp(2.4rem,5.15vw,4.35rem);line-height:1.035;letter-spacing:-.048em;margin:9px 0 18px;max-width:770px}
+header p{font-size:clamp(1.05rem,2vw,1.3rem);max-width:660px;line-height:1.5;font-weight:530}
+.mug{display:block;width:185px;flex-shrink:0;transform:rotate(-6deg)}
+.paper{border:1px solid #ecd7ad;background:var(--cream);border-radius:24px;box-shadow:0 6px 0 #f1debb;padding:10px clamp(20px,4vw,47px)}
+section{padding:30px 0;display:grid;grid-template-columns: minmax(155px,26%) 1fr;gap:4%}
+section+section{border-top:2px dashed #e7d6b7}
+h2{font-size:clamp(1.27rem,2.1vw,1.61rem);line-height:1.17;letter-spacing:-.022em}
+h2::before{display:block;color:#9c572d;font:770 13px/1.25 system-ui,sans-serif;letter-spacing:.1em;margin-bottom:8px;content:attr(data-n)}
+p+p{margin-top:12px}
+strong{font-weight:720}
+aside{background:var(--green);color:#fff7df;border-radius:21px;padding:27px clamp(20px,4vw,45px);margin-top:28px}
+aside h2{color:#ffdc81;margin-bottom:11px}
+aside a{color:white}
+footer{padding:28px 4px 38px;flex-wrap:wrap;font-size:.88rem;color:#70483d}
+@media(max-width:730px){header{position:relative;padding:28px 0 24px}.mug{width:93px;position:absolute;right:5px;top:23px}
+h1{max-width:72%;font-size:clamp(2rem,7.5vw,3rem)}section{display:block;padding:24px 0}h2{margin-bottom:13px}h2::before{display:inline;margin-right:10px}
+nav{gap:12px;padding:21px 0 17px}.lang a{font-size:14px;padding:9px 12px}.mark{font-size:25px}body{font-size:16px}footer{gap:12px}}
+@media(max-width:430px){.mark{font-size:23px}.lang a{padding:9px 8px;font-size:13px}.mug{width:71px;top:48px}h1{max-width:79%;font-size:clamp(1.75rem,7.8vw,2.25rem)}.kicker,time{font-size:13px}.paper{padding:2px 19px}}
+@media(max-width:360px){.mug{display:none}h1{max-width:100%}nav{justify-content:center}}
+article{display:none;overflow-wrap:anywhere}article[lang=fr]{display:block}
+.edge:not(#fr):target~.wrap article[lang=fr]{display:none}
+.lang{display:flex;flex-wrap:wrap;justify-content:center;max-width:100%;border-radius:20px;gap:2px}
+.lang a{padding:10px 11px;min-height:44px;font-size:14px;line-height:24px}
+.lang a:hover{text-decoration:underline}
+.lang [href="#fr"]{background:var(--green);color:white}
+.edge:not(#fr):target~.wrap .lang [href="#fr"]{background:transparent;color:var(--ink)}
+#fr:target~.wrap .lang [href="#fr"]{background:var(--green);color:white}
+#fr:target~.wrap article[lang="fr"]{display:block}
+#en:target~.wrap .lang [href="#en"]{background:var(--green);color:white}
+#en:target~.wrap article[lang="en"]{display:block}
+#es:target~.wrap .lang [href="#es"]{background:var(--green);color:white}
+#es:target~.wrap article[lang="es"]{display:block}
+#it:target~.wrap .lang [href="#it"]{background:var(--green);color:white}
+#it:target~.wrap article[lang="it"]{display:block}
+#de:target~.wrap .lang [href="#de"]{background:var(--green);color:white}
+#de:target~.wrap article[lang="de"]{display:block}
+#pt:target~.wrap .lang [href="#pt"]{background:var(--green);color:white}
+#pt:target~.wrap article[lang="pt-PT"]{display:block}
+#ja:target~.wrap .lang [href="#ja"]{background:var(--green);color:white}
+#ja:target~.wrap article[lang="ja"]{display:block}
+#ko:target~.wrap .lang [href="#ko"]{background:var(--green);color:white}
+#ko:target~.wrap article[lang="ko"]{display:block}
+#zh:target~.wrap .lang [href="#zh"]{background:var(--green);color:white}
+#zh:target~.wrap article[lang="zh-Hans"]{display:block}
+.contact{display:flex;align-items:center;gap:9px;font-size:1rem;margin-top:17px}
+.contact a{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border-radius:22px;border:1px solid #296551;text-decoration:none;background:#fffaf0}
+.contact a:hover{text-decoration:underline}
+.contact a::before{content:'✉';margin-right:8px;font-size:20px;line-height:1}
+article:is([lang=ja],[lang=ko],[lang=zh-Hans]) :is(h1,h2){line-height:1.35;letter-spacing:0;font-family:inherit}
+article[lang=ko]{word-break:keep-all}
+@media(max-width:1090px){nav{justify-content:center;gap:15px}}
+@media(max-width:730px){.lang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:465px;text-align:center}.lang a{padding:10px 3px;font-size:14px}.mug{position:static;width:84px;align-self:start;margin-top:8px}header{display:block}.txt{position:relative;z-index:1}.mug{position:absolute;top:14px;right:0;width:67px}h1{max-width:calc(100% - 78px);font-size:clamp(1.7rem,6.8vw,2.55rem)}nav{padding:15px 0;gap:11px}.kicker{display:none}.contact a{padding:8px 13px}.contact{font-size:.95rem}header p:not(.contact){margin-top:24px}}
+@media(max-width:405px){.mug{width:53px;top:11px}h1{max-width:calc(100% - 57px)}.lang a{font-size:13px}}
+@media(max-width:360px){h1{max-width:100%}.lang a{font-size:12px}.contact a{padding:8px;margin:0 auto}}
+@media print{body{font-size:10pt;background:white}nav,.stripe,.mug,footer{display:none}header{padding:8px 0 15px}h1{font-size:23pt}.wrap{width:100%}.paper,aside{box-shadow:none;background:white;color:#211;padding:0;border:0}section{display:block;break-inside:avoid;padding:12px 0}h2,aside h2{color:#421;font-size:14pt;margin:0 0 5px}h2::before{display:none}aside a{color:#142}aside{break-inside:avoid}header p{font-size:11pt}}
+</style>
+</head>
+<body>
+<span id="fr" class="edge" aria-hidden="true"></span><span id="en" class="edge" aria-hidden="true"></span><span id="es" class="edge" aria-hidden="true"></span><span id="it" class="edge" aria-hidden="true"></span><span id="de" class="edge" aria-hidden="true"></span><span id="pt" class="edge" aria-hidden="true"></span><span id="ja" class="edge" aria-hidden="true"></span><span id="ko" class="edge" aria-hidden="true"></span><span id="zh" class="edge" aria-hidden="true"></span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="coffee" viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="95" fill="#ffda83"/><circle cx="100" cy="100" r="85" fill="none" stroke="#fff4d7" stroke-width="3" stroke-dasharray="4 7"/>
+<ellipse cx="104" cy="151" rx="60" ry="9" fill="#c36b34"/><path d="M37 134H163Q155 155 100 155Q46 155 37 134" fill="#a2282e"/><ellipse cx="100" cy="134" rx="63" ry="11" fill="#fff9e6"/>
+<path d="M140 85Q182 75 164 106Q157 119 134 117" fill="none" stroke="#fffbe9" stroke-width="11" stroke-linecap="round"/>
+<path d="M47 76H148Q147 139 98 139Q50 139 47 76" fill="#fffbed"/><ellipse cx="97.5" cy="76" rx="50.5" ry="15" fill="#fffae7"/>
+<ellipse cx="98" cy="77" rx="42" ry="10" fill="#703822"/><path d="M70 77Q93 66 122 76Q88 73 70 77" fill="#c88a56"/>
+<path d="M98 123Q67 105 85 98Q94 94 98 102Q106 91 115 100Q125 111 98 123" fill="#aa2e32"/>
+<path d="M85 54Q72 44 87 30 M105 51Q116 43 108 35" fill="none" stroke="#fffdf3" stroke-width="7" stroke-linecap="round"/>
+</symbol></svg>
+<div class="stripe"></div>
+<div class="wrap">
+<nav aria-label="Langue / Language"><div class="mark">Mémo Bistro</div>
+<div class="lang"><a href="#fr" lang="fr" hreflang="fr">Français</a><a href="#en" lang="en" hreflang="en">English</a><a href="#es" lang="es" hreflang="es">Español</a><a href="#it" lang="it" hreflang="it">Italiano</a><a href="#de" lang="de" hreflang="de">Deutsch</a><a href="#pt" lang="pt-PT" hreflang="pt-PT">Português</a><a href="#ja" lang="ja" hreflang="ja">日本語</a><a href="#ko" lang="ko" hreflang="ko">한국어</a><a href="#zh" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></div></nav>
+<main>
+<article class="french" lang="fr">
+<header><div class="txt"><span class="kicker">Mémo Bistro · iPhone &amp; iPad</span>
+<h1>Aide du jeu</h1>
+<p>Une commande oubliée, une étoile en moins ou un achat à retrouver ? Garde le jeu installé pour conserver tes profils sur cet appareil.</p>
+<p class="contact"><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p></div>
+<svg class="mug" aria-hidden="true" viewBox="0 0 200 200"><use href="#coffee"/></svg></header>
+<div class="paper">
+<section><h2 data-n="01">Comment retenir les commandes ?</h2><div>
+<p>En mode <strong>Zen</strong>, pars de la personne assise à gauche et regarde chaque place dans le même sens. Associe un détail du visage au plat demandé. Une fois à la caisse, refais ce tour de table en pensée. Essaie ensuite avec deux tables.</p>
+</div></section>
+<section><h2 data-n="02">Comment faire répéter un client ?</h2><div>
+<p>À la table, touche <strong>Faire répéter</strong>, puis la flèche au-dessus de la personne ou son visage. Vérifie que c’est le bon client avant de confirmer. Tu peux annuler sans utiliser de répétition.</p>
+</div></section>
+<section><h2 data-n="03">Aucune erreur. Pourquoi moins de 100 % ?</h2><div>
+<p>Dans un service chronométré, les clients perdent patience en attendant. La note est la moyenne de la patience de chaque client au moment où tu poses le dernier plat de sa table. Surveille les jauges et termine d’abord la table la plus pressée. Sur l’addition, touche <strong>Satisfaction</strong> pour voir le détail et ta cible.</p>
+</div></section>
+<section><h2 data-n="04">Que débloque « Voyage complet » ?</h2><div>
+<p>Les 10 premiers services du Café parisien sont gratuits. L’achat unique ajoute 200 services à tous les profils de l’appareil. Les étoiles continuent à ouvrir les restaurants. Pour passer au deuxième, termine le service 10 et obtiens au moins 18 étoiles dans le premier café.</p>
+</div></section>
+<section><h2 data-n="05">Comment retrouver mon achat ?</h2><div>
+<p>Connecte ton appareil à Internet et vérifie que l’App Store utilise le compte de l’achat. Sur l’accueil, touche <strong>Voyage complet</strong>, puis <strong>Restaurer mon achat</strong>. Si le prix est indisponible, vérifie la connexion et touche <strong>Actualiser</strong>. Restaurer l’achat ne récupère pas ta progression.</p>
+</div></section>
+<section><h2 data-n="06">Comment changer de téléphone ?</h2><div>
+<p>Garde l’ancien appareil à portée de main. Sur l’accueil, touche ton profil. Dans <strong>Profils locaux → Transférer</strong>, choisis <strong>Copier mon code</strong>. Sur le nouvel appareil, choisis une place libre, puis <strong>Transférer → Coller un code</strong>. Vérifie le résumé avant de confirmer. Recommence pour chaque profil. Le service en cours et les achats ne sont pas inclus. Garde le code privé.</p>
+</div></section>
+<section><h2 data-n="07">Où régler les commandes et les voix ?</h2><div>
+<p>Touche la roue dentée, puis <strong>Langues et immersion</strong>. Tu peux choisir des langues différentes pour les voix, le texte des commandes et la caisse. Vérifie aussi le volume <strong>Voix</strong> dans les réglages. Les voix incluses fonctionnent hors connexion.</p>
+</div></section>
+</div>
+<aside><h2>Besoin d’aide ?</h2>
+<p><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p>
+<p>Indique le modèle de l’appareil, la version du jeu, le restaurant, le service et la langue utilisée. Si tu joues avec TestFlight, tu peux aussi envoyer ton retour depuis TestFlight. Ne partage jamais de code de transfert, de mot de passe ou de coordonnées bancaires.</p>
+</aside>
+<footer><span>Mémo Bistro · Bastien Landry</span><a href="https://bastienlandry1.github.io/chessmind-privacy-policy/memo-bistro.html">Confidentialité</a><a href="#fr">Haut de page ↑</a></footer>
+</article>
+<article class="english" lang="en">
+<header><div class="txt"><span class="kicker">Mémo Bistro · iPhone &amp; iPad</span>
+<h1>Game support</h1>
+<p>Forgot an order, missed a star or need to restore a purchase? Start here. Keep the game installed to protect your local profiles.</p>
+<p class="contact"><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p></div>
+<svg class="mug" aria-hidden="true" viewBox="0 0 200 200"><use href="#coffee"/></svg></header>
+<div class="paper">
+<section><h2 data-n="01">How do I remember an order?</h2><div>
+<p>Try <strong>Zen</strong> mode. Start with the guest on the left and work your way around the table in the same direction each time. Pair a facial feature with each dish. At the register, picture those seats in order. When that feels easy, try two tables.</p>
+</div></section>
+<section><h2 data-n="02">How do I hear an order again?</h2><div>
+<p>At the table, tap <strong>Ask again</strong>. Tap the arrow above a guest or tap their face. Check that you picked the right guest before confirming. You can cancel without using a repeat.</p>
+</div></section>
+<section><h2 data-n="03">No mistakes. Why is my score below 100%?</h2><div>
+<p>In a timed shift, guests lose patience while they wait. Your score averages each guest’s remaining patience when the last dish reaches their table. Watch the patience bars and try finishing the most urgent table first. Tap <strong>Satisfaction</strong> on the bill to see the breakdown and your target.</p>
+</div></section>
+<section><h2 data-n="04">What does “Full journey” unlock?</h2><div>
+<p>The first 10 shifts at the Paris café are free. The one-time purchase adds 200 more shifts for all profiles on the device. Stars still unlock restaurants. To open the second restaurant, finish shift 10 and earn at least 18 stars in the first café.</p>
+</div></section>
+<section><h2 data-n="05">How do I restore a purchase?</h2><div>
+<p>Connect to the internet and check that the App Store is using the account you bought the game with. On the home screen tap <strong>Full journey</strong>, then <strong>Restore purchase</strong>. If the price is unavailable, check your connection and tap <strong>Refresh</strong>. Restoring a purchase does not recover your progress.</p>
+</div></section>
+<section><h2 data-n="06">How do I move to a new phone?</h2><div>
+<p>Keep your old device handy. Tap your profile on the home screen. In <strong>Local profiles → Transfer</strong>, choose <strong>Copy my code</strong>. On your new device, choose an empty slot, then <strong>Transfer → Paste a code</strong>. Check the summary before confirming. Repeat for each profile. The current shift and purchases are excluded. Keep your code private.</p>
+</div></section>
+<section><h2 data-n="07">Where can I adjust the voices?</h2><div>
+<p>Tap the gear, then <strong>Languages and immersion</strong>. You can use different languages for voices, written orders and the register. Check the <strong>Voices</strong> volume in Settings, too. The included voices work offline.</p>
+</div></section>
+</div>
+<aside><h2>Still need help?</h2>
+<p><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p>
+<p>Include your device model, game version, restaurant, shift number and language. If you’re using TestFlight, you can also send feedback through TestFlight. Never share a transfer code, password or payment details.</p>
+</aside>
+<footer><span>Mémo Bistro · Bastien Landry</span><a href="https://bastienlandry1.github.io/chessmind-privacy-policy/memo-bistro.html#en">Privacy policy</a><a href="#en">Back to top ↑</a></footer>
+</article>
+<article lang="es">
+<header><div class="txt"><span class="kicker">Mémo Bistro · iPhone &amp; iPad</span>
+<h1>Ayuda del juego</h1>
+<p>¿Has olvidado un pedido o necesitas recuperar una compra? Conserva la aplicación instalada para no perder tus perfiles.</p>
+<p class="contact"><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p></div>
+<svg class="mug" aria-hidden="true" viewBox="0 0 200 200"><use href="#coffee"/></svg></header>
+<div class="paper">
+<section><h2 data-n="01">¿Cómo recuerdo los pedidos?</h2><div>
+<p>En el modo Zen, empieza por la izquierda y recorre la mesa siempre en el mismo sentido. Asocia un rasgo de cada persona con su plato. En la caja, imagina los asientos en ese orden. Cuando te resulte fácil, prueba con dos mesas.</p>
+</div></section>
+<section><h2 data-n="02">¿Cómo vuelvo a oír un pedido?</h2><div>
+<p>En la mesa, toca <strong>Repetir</strong> y después la flecha que hay sobre el cliente o su cara. Comprueba a quién has elegido antes de confirmar. Si cancelas, no gastas una repetición.</p>
+</div></section>
+<section><h2 data-n="03">¿Por qué no llego al 100 % sin cometer errores?</h2><div>
+<p>En los turnos con tiempo, la paciencia empieza a bajar al sentarse. La satisfacción media se calcula con la paciencia de cada cliente al servir el último plato de su mesa. Vigila las barras y termina primero la mesa más urgente. Toca <strong>Satisfacción</strong> en la cuenta para ver los detalles.</p>
+</div></section>
+<section><h2 data-n="04">¿Qué incluye «Viaje completo»?</h2><div>
+<p>Los 10 primeros turnos en el café de París son gratuitos. Una sola compra añade 200 turnos a todos los perfiles del dispositivo. Los restaurantes se abren con estrellas. Para abrir el segundo, termina el turno 10 y consigue al menos 18 estrellas en el primer café.</p>
+</div></section>
+<section><h2 data-n="05">¿Cómo recupero mi compra?</h2><div>
+<p>Conéctate a internet y comprueba que en el App Store usas la cuenta con la que compraste el viaje. En la pantalla de inicio, toca <strong>Viaje completo</strong> y luego <strong>Restaurar compra</strong>. Si no aparece el precio, comprueba la conexión y toca <strong>Actualizar</strong>. Restaurar la compra no recupera el progreso.</p>
+</div></section>
+<section><h2 data-n="06">¿Cómo cambio de dispositivo?</h2><div>
+<p>En la pantalla de inicio del dispositivo antiguo, toca tu perfil. En <strong>Perfiles locales</strong> → <strong>Transferir</strong>, elige <strong>Copiar mi código</strong>. En el nuevo, selecciona un espacio vacío y toca <strong>Transferir</strong> → <strong>Pegar un código</strong>. Revisa el resumen antes de confirmar. Repite el proceso con cada perfil. El código no incluye el turno en curso ni las compras. No lo compartas.</p>
+</div></section>
+<section><h2 data-n="07">¿Cómo ajusto las voces?</h2><div>
+<p>Toca el engranaje y entra en <strong>Idiomas e inmersión</strong>. Puedes elegir idiomas distintos para las voces, los pedidos escritos y la caja. Comprueba también el volumen de <strong>Voces</strong> en los ajustes. Las voces incluidas funcionan sin conexión.</p>
+</div></section>
+</div>
+<aside><h2>¿Necesitas ayuda?</h2>
+<p><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p>
+<p>Indica el modelo del dispositivo, la versión del juego, el restaurante, el turno y el idioma. También puedes enviar comentarios desde TestFlight si lo usas. No envíes códigos de transferencia, contraseñas ni datos bancarios.</p>
+</aside>
+<footer><span>Mémo Bistro · Bastien Landry</span><a href="https://bastienlandry1.github.io/chessmind-privacy-policy/memo-bistro.html#en">Privacidad (en inglés)</a><a href="#es">Volver arriba ↑</a></footer>
+</article>
+<article lang="it">
+<header><div class="txt"><span class="kicker">Mémo Bistro · iPhone &amp; iPad</span>
+<h1>Assistenza per il gioco</h1>
+<p>Hai dimenticato un ordine o vuoi ripristinare un acquisto? Lascia il gioco installato per conservare i profili sul dispositivo.</p>
+<p class="contact"><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p></div>
+<svg class="mug" aria-hidden="true" viewBox="0 0 200 200"><use href="#coffee"/></svg></header>
+<div class="paper">
+<section><h2 data-n="01">Come faccio a ricordare gli ordini?</h2><div>
+<p>In modalità Zen, parti da sinistra e segui sempre lo stesso giro intorno al tavolo. Associa un tratto del viso di ogni cliente al piatto ordinato. Alla cassa, ripercorri i posti nello stesso ordine. Quando ti riesce, prova con due tavoli.</p>
+</div></section>
+<section><h2 data-n="02">Come faccio a riascoltare un ordine?</h2><div>
+<p>Al tavolo, tocca <strong>Riascolta</strong>, poi la freccia sopra il cliente o il suo viso. Verifica di aver scelto la persona giusta prima di confermare. Se annulli, non consumi un riascolto.</p>
+</div></section>
+<section><h2 data-n="03">Nessun errore. Perché non ho il 100%?</h2><div>
+<p>Nei turni a tempo, i clienti perdono pazienza da quando si siedono. Il punteggio è la media della pazienza di ogni cliente quando arriva l’ultimo piatto al suo tavolo. Controlla le barre e completa prima il tavolo più urgente. Tocca <strong>Soddisfazione</strong> sul conto per i dettagli.</p>
+</div></section>
+<section><h2 data-n="04">Cosa sblocca «Viaggio completo»?</h2><div>
+<p>I primi 10 turni al caffè di Parigi sono gratuiti. Un solo acquisto aggiunge 200 turni per tutti i profili sul dispositivo. I ristoranti si sbloccano con le stelle. Per aprire il secondo, completa il turno 10 e ottieni almeno 18 stelle nel primo locale.</p>
+</div></section>
+<section><h2 data-n="05">Come ripristino il mio acquisto?</h2><div>
+<p>Collegati a internet e controlla che l’App Store usi l’account con cui hai effettuato l’acquisto. Nella schermata iniziale tocca <strong>Viaggio completo</strong>, poi <strong>Ripristina acquisto</strong>. Se il prezzo non compare, controlla la connessione e tocca <strong>Aggiorna</strong>. Il ripristino dell’acquisto non recupera i progressi.</p>
+</div></section>
+<section><h2 data-n="06">Come cambio dispositivo?</h2><div>
+<p>Sul vecchio dispositivo tocca il profilo nella schermata iniziale. In <strong>Profili locali</strong> → <strong>Trasferisci</strong> scegli <strong>Copia il mio codice</strong>. Sul nuovo dispositivo scegli uno spazio libero, poi <strong>Trasferisci</strong> → <strong>Incolla un codice</strong>. Controlla il riepilogo prima di confermare. Ripeti per ogni profilo. Il codice non include il turno in corso né gli acquisti. Non condividerlo.</p>
+</div></section>
+<section><h2 data-n="07">Come regolo le voci?</h2><div>
+<p>Tocca l’ingranaggio, poi <strong>Lingue e immersione</strong>. Puoi scegliere lingue diverse per le voci, gli ordini scritti e la cassa. Nelle impostazioni verifica anche il volume delle <strong>Voci</strong>. Le voci incluse funzionano offline.</p>
+</div></section>
+</div>
+<aside><h2>Ti serve aiuto?</h2>
+<p><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p>
+<p>Indica il modello del dispositivo, la versione del gioco, il ristorante, il turno e la lingua. Se usi TestFlight, puoi inviare un commento anche da lì. Non condividere codici di trasferimento, password o dati di pagamento.</p>
+</aside>
+<footer><span>Mémo Bistro · Bastien Landry</span><a href="https://bastienlandry1.github.io/chessmind-privacy-policy/memo-bistro.html#en">Privacy (in inglese)</a><a href="#it">Torna su ↑</a></footer>
+</article>
+<article lang="de">
+<header><div class="txt"><span class="kicker">Mémo Bistro · iPhone &amp; iPad</span>
+<h1>Hilfe zum Spiel</h1>
+<p>Eine Bestellung vergessen oder den Kauf auf einem neuen Gerät wiederherstellen? Lass das Spiel installiert, damit deine lokalen Profile erhalten bleiben.</p>
+<p class="contact"><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p></div>
+<svg class="mug" aria-hidden="true" viewBox="0 0 200 200"><use href="#coffee"/></svg></header>
+<div class="paper">
+<section><h2 data-n="01">Wie merke ich mir die Bestellungen?</h2><div>
+<p>Beginne im Zen-Modus links und gehe die Plätze immer in derselben Richtung durch. Verknüpfe ein Gesichtsmerkmal mit dem bestellten Gericht. Stell dir an der Kasse die Sitzplätze in dieser Reihenfolge vor. Wenn das klappt, probiere es mit zwei Tischen.</p>
+</div></section>
+<section><h2 data-n="02">Wie höre ich eine Bestellung noch einmal?</h2><div>
+<p>Tippe am Tisch auf <strong>Nachfragen</strong>, dann auf den Pfeil über dem Gast oder auf sein Gesicht. Prüfe deine Auswahl, bevor du bestätigst. Beim Abbrechen bleibt dir die Nachfrage erhalten.</p>
+</div></section>
+<section><h2 data-n="03">Fehlerfrei und trotzdem unter 100 %?</h2><div>
+<p>Bei Schichten mit Zeitlimit sinkt die Geduld ab dem Hinsetzen. Sobald das letzte Gericht am Tisch ankommt, zählt die verbleibende Geduld jedes Gastes für den Durchschnitt. Behalte die Balken im Blick und bringe die letzten Gerichte zuerst an den Tisch mit der kürzesten Restzeit. Tippe auf der Rechnung auf <strong>Zufriedenheit</strong>, um Einzelheiten zu sehen.</p>
+</div></section>
+<section><h2 data-n="04">Was schaltet „Ganze Reise“ frei?</h2><div>
+<p>Die ersten 10 Schichten im Pariser Café sind kostenlos. Ein einmaliger Kauf ergänzt 200 Schichten für alle Profile auf dem Gerät. Neue Restaurants öffnest du weiterhin mit Sternen. Schließe für das zweite Restaurant Schicht 10 ab und sammle im ersten Café mindestens 18 Sterne.</p>
+</div></section>
+<section><h2 data-n="05">Wie stelle ich meinen Kauf wieder her?</h2><div>
+<p>Verbinde dich mit dem Internet und nutze im App Store denselben Account wie beim Kauf. Tippe auf dem Startbildschirm auf <strong>Ganze Reise</strong> und dann auf <strong>Kauf wiederherstellen</strong>. Fehlt der Preis, prüfe die Verbindung und tippe auf <strong>Aktualisieren</strong>. Der Kauf stellt deinen Spielstand nicht wieder her.</p>
+</div></section>
+<section><h2 data-n="06">Wie wechsle ich das Gerät?</h2><div>
+<p>Tippe auf dem alten Gerät auf dem Startbildschirm auf dein Profil. Wähle <strong>Lokale Profile</strong> → <strong>Übertragen</strong> → <strong>Code kopieren</strong>. Wähle auf dem neuen Gerät einen freien Platz und dann <strong>Übertragen</strong> → <strong>Code einfügen</strong>. Prüfe die Zusammenfassung, bevor du bestätigst. Wiederhole das für jedes Profil. Die laufende Schicht und Käufe werden nicht übertragen. Behalte den Code für dich.</p>
+</div></section>
+<section><h2 data-n="07">Wie passe ich die Stimmen an?</h2><div>
+<p>Tippe auf das Zahnrad und dann auf <strong>Sprachen und Immersion</strong>. Für Stimmen, Bestelltexte und Kasse kannst du verschiedene Sprachen wählen. Prüfe in den Einstellungen auch die Lautstärke unter <strong>Stimmen</strong>. Die enthaltenen Stimmen funktionieren offline.</p>
+</div></section>
+</div>
+<aside><h2>Noch Fragen?</h2>
+<p><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p>
+<p>Nenne Gerätemodell, Spielversion, Restaurant, Schicht und Sprache. Wenn du TestFlight nutzt, kannst du auch dort Feedback senden. Teile niemals Übertragungscodes, Passwörter oder Zahlungsdaten.</p>
+</aside>
+<footer><span>Mémo Bistro · Bastien Landry</span><a href="https://bastienlandry1.github.io/chessmind-privacy-policy/memo-bistro.html#en">Datenschutz (Englisch)</a><a href="#de">Nach oben ↑</a></footer>
+</article>
+<article lang="pt-PT">
+<header><div class="txt"><span class="kicker">Mémo Bistro · iPhone &amp; iPad</span>
+<h1>Ajuda do jogo</h1>
+<p>Esqueceste-te de um pedido ou precisas de restaurar uma compra? Mantém o jogo instalado para conservar os perfis no dispositivo.</p>
+<p class="contact"><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p></div>
+<svg class="mug" aria-hidden="true" viewBox="0 0 200 200"><use href="#coffee"/></svg></header>
+<div class="paper">
+<section><h2 data-n="01">Como posso memorizar os pedidos?</h2><div>
+<p>No modo Zen, começa pela esquerda e percorre a mesa sempre no mesmo sentido. Associa um pormenor do rosto de cada cliente ao prato que pediu. Na caixa, imagina os lugares na mesma ordem. Quando te sentires à vontade, experimenta com duas mesas.</p>
+</div></section>
+<section><h2 data-n="02">Como posso voltar a ouvir um pedido?</h2><div>
+<p>Na mesa, toca em <strong>Repetir</strong> e depois na seta por cima do cliente ou no rosto dele. Confere a tua escolha antes de confirmares. Se cancelares, não gastas uma repetição.</p>
+</div></section>
+<section><h2 data-n="03">Não cometi erros. Porque não tive 100%?</h2><div>
+<p>Nos serviços com tempo limitado, os clientes começam a perder a paciência ao sentarem-se. A satisfação é a média da paciência de cada cliente quando serves o último prato da respetiva mesa. Observa as barras e termina primeiro a mesa mais urgente. Na conta, toca em <strong>Satisfação</strong> para veres os detalhes.</p>
+</div></section>
+<section><h2 data-n="04">O que inclui a «Viagem completa»?</h2><div>
+<p>Os primeiros 10 serviços no café de Paris são gratuitos. Uma única compra acrescenta 200 serviços a todos os perfis do dispositivo. Os restaurantes continuam a abrir com estrelas. Para abrires o segundo, termina o serviço 10 e ganha pelo menos 18 estrelas no primeiro café.</p>
+</div></section>
+<section><h2 data-n="05">Como restauro a compra?</h2><div>
+<p>Liga-te à internet e verifica se estás a usar na App Store a conta com que fizeste a compra. No ecrã inicial, toca em <strong>Viagem completa</strong> e depois em <strong>Restaurar compra</strong>. Se não vires o preço, verifica a ligação e toca em <strong>Atualizar</strong>. Restaurar a compra não recupera o progresso.</p>
+</div></section>
+<section><h2 data-n="06">Como mudo de dispositivo?</h2><div>
+<p>No ecrã inicial do dispositivo antigo, toca no teu perfil. Em <strong>Perfis locais</strong> → <strong>Transferir</strong>, escolhe <strong>Copiar o meu código</strong>. No novo dispositivo, escolhe um espaço livre e toca em <strong>Transferir</strong> → <strong>Colar um código</strong>. Lê o resumo antes de confirmares. Repete para cada perfil. O código não inclui o serviço em curso nem as compras. Guarda-o só para ti.</p>
+</div></section>
+<section><h2 data-n="07">Como ajusto as vozes?</h2><div>
+<p>Toca na roda dentada e depois em <strong>Idiomas e imersão</strong>. Podes escolher idiomas diferentes para as vozes, os pedidos escritos e a caixa. Verifica também o volume das <strong>Vozes</strong> nas definições. As vozes incluídas funcionam sem ligação à internet.</p>
+</div></section>
+</div>
+<aside><h2>Precisas de ajuda?</h2>
+<p><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p>
+<p>Indica o modelo do dispositivo, a versão do jogo, o restaurante, o serviço e o idioma. Se usas o TestFlight, também podes enviar comentários por lá. Nunca partilhes códigos de transferência, palavras-passe ou dados de pagamento.</p>
+</aside>
+<footer><span>Mémo Bistro · Bastien Landry</span><a href="https://bastienlandry1.github.io/chessmind-privacy-policy/memo-bistro.html#en">Privacidade (em inglês)</a><a href="#pt">Voltar ao início ↑</a></footer>
+</article>
+<article lang="ja">
+<header><div class="txt"><span class="kicker">Mémo Bistro · iPhone &amp; iPad</span>
+<h1>ゲームのヘルプ</h1>
+<p>注文を忘れたときや購入を復元したいときにご覧ください。端末に保存されたプロフィールを残すため、アプリは削除しないでください。</p>
+<p class="contact"><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p></div>
+<svg class="mug" aria-hidden="true" viewBox="0 0 200 200"><use href="#coffee"/></svg></header>
+<div class="paper">
+<section><h2 data-n="01">注文を覚えるコツは？</h2><div>
+<p>Zenモードで左の席から順に、毎回同じ向きでテーブルを一周しましょう。顔の特徴と料理を一つずつ結びつけ、レジでは席の順番を思い出します。慣れたらテーブルを二つに増やしてみましょう。</p>
+</div></section>
+<section><h2 data-n="02">注文をもう一度聞くには？</h2><div>
+<p>テーブルで「<strong>聞き直す</strong>」をタップし、お客さんの頭上の矢印か顔をタップします。相手を確認してから決定しましょう。キャンセルすれば回数は減りません。</p>
+</div></section>
+<section><h2 data-n="03">ミスがないのに満足度が100%にならないのは？</h2><div>
+<p>時間制限のあるステージでは、着席した時点から待ち時間に応じてゲージが減ります。各テーブルで最後の一品を出した時点の残りを、お客さん全員で平均したものが満足度です。ゲージが少ないテーブルを優先しましょう。お会計で「<strong>満足度</strong>」をタップすると内訳を確認できます。</p>
+</div></section>
+<section><h2 data-n="04">「旅の続き」で遊べる内容は？</h2><div>
+<p>パリのカフェの最初の10ステージは無料です。一度の購入で、端末内の全プロフィールに200ステージが追加されます。次のお店に進むには星も必要です。最初のカフェでステージ10をクリアし、星を合計18個以上集めましょう。</p>
+</div></section>
+<section><h2 data-n="05">購入を復元するには？</h2><div>
+<p>インターネットに接続し、購入時と同じアカウントでApp Storeにサインインしてください。ホーム画面で「<strong>旅の続き</strong>」→「<strong>購入を復元</strong>」を選びます。価格が出ない場合は接続を確認し、「<strong>更新</strong>」をタップしてください。購入を復元してもプレイの進み具合は戻りません。</p>
+</div></section>
+<section><h2 data-n="06">機種変更の手順は？</h2><div>
+<p>古い端末のホーム画面でプロフィールをタップし、「<strong>端末内のプロフィール</strong>」→「<strong>引き継ぎ</strong>」→「<strong>コードをコピー</strong>」を選びます。新しい端末で空き枠を選び、「<strong>引き継ぎ</strong>」→「<strong>コードを貼り付け</strong>」と進み、内容を確認して確定します。プロフィールごとに繰り返してください。プレイ中のステージと購入情報は含まれません。コードは人に教えないでください。</p>
+</div></section>
+<section><h2 data-n="07">声や言語を変更するには？</h2><div>
+<p>歯車のアイコンから「<strong>言語と没入度</strong>」を開きます。音声、注文の文字、レジの言語を別々に設定できます。設定で「<strong>音声</strong>」の音量もご確認ください。収録済みの声はオフラインでも使えます。</p>
+</div></section>
+</div>
+<aside><h2>お問い合わせ</h2>
+<p><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p>
+<p>端末の機種、ゲームのバージョン、お店、ステージ番号、使用言語をお知らせください。TestFlightからもフィードバックを送れます。引き継ぎコード、パスワード、お支払い情報は送らないでください。</p>
+</aside>
+<footer><span>Mémo Bistro · Bastien Landry</span><a href="https://bastienlandry1.github.io/chessmind-privacy-policy/memo-bistro.html#en">プライバシーポリシー（英語）</a><a href="#ja">ページ上部へ ↑</a></footer>
+</article>
+<article lang="ko">
+<header><div class="txt"><span class="kicker">Mémo Bistro · iPhone &amp; iPad</span>
+<h1>게임 도움말</h1>
+<p>주문을 잊었거나 구매를 복원하고 싶으세요? 기기에 저장된 프로필을 유지하려면 게임을 삭제하지 마세요.</p>
+<p class="contact"><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p></div>
+<svg class="mug" aria-hidden="true" viewBox="0 0 200 200"><use href="#coffee"/></svg></header>
+<div class="paper">
+<section><h2 data-n="01">주문을 어떻게 외우나요?</h2><div>
+<p>젠 모드에서 왼쪽 손님부터 시작해 항상 같은 방향으로 자리를 따라가 보세요. 손님마다 얼굴의 특징 하나와 주문한 음식을 연결하세요. 계산대에서 자리 순서대로 떠올려 보세요. 익숙해지면 테이블 두 개에 도전해 보세요.</p>
+</div></section>
+<section><h2 data-n="02">주문을 다시 들으려면 어떻게 하나요?</h2><div>
+<p>테이블에서 <strong>다시 듣기</strong>를 누른 뒤 손님 머리 위의 화살표나 얼굴을 누르세요. 선택한 손님을 확인한 다음 확정하세요. 취소하면 횟수가 줄어들지 않아요.</p>
+</div></section>
+<section><h2 data-n="03">실수가 없는데 왜 100%가 아닌가요?</h2><div>
+<p>시간제한이 있으면 손님이 앉는 순간부터 인내심이 줄어들어요. 각 테이블에 마지막 음식을 낸 순간 손님마다 남은 인내심을 평균해 만족도를 계산해요. 막대를 보고 급한 테이블부터 마무리하세요. 영수증에서 <strong>만족도</strong>를 누르면 자세히 볼 수 있어요.</p>
+</div></section>
+<section><h2 data-n="04">‘전체 여정’에는 무엇이 포함되나요?</h2><div>
+<p>파리 카페의 처음 10개 스테이지는 무료예요. 한 번 구매하면 기기의 모든 프로필에 스테이지 200개가 추가돼요. 다음 식당을 열려면 별을 모아야 해요. 첫 카페에서 10번째 스테이지를 마치고 별을 18개 이상 모으세요.</p>
+</div></section>
+<section><h2 data-n="05">구매를 복원하려면 어떻게 하나요?</h2><div>
+<p>인터넷에 연결하고 App Store에서 구매할 때 쓴 계정을 사용 중인지 확인하세요. 홈 화면에서 <strong>전체 여정</strong>을 누른 다음 <strong>구매 복원</strong>을 선택하세요. 가격이 보이지 않으면 연결을 확인하고 <strong>새로고침</strong>을 누르세요. 구매를 복원해도 게임 진행 상황은 돌아오지 않아요.</p>
+</div></section>
+<section><h2 data-n="06">새 기기로 옮기려면 어떻게 하나요?</h2><div>
+<p>이전 기기의 홈 화면에서 프로필을 누르고 <strong>로컬 프로필</strong> → <strong>전송</strong> → <strong>내 코드 복사</strong>를 선택하세요. 새 기기에서 빈칸을 고르고 <strong>전송</strong> → <strong>코드 붙여넣기</strong>를 선택한 뒤 요약을 확인하고 확정하세요. 프로필마다 반복하세요. 진행 중인 스테이지와 구매 내역은 포함되지 않아요. 코드는 다른 사람과 공유하지 마세요.</p>
+</div></section>
+<section><h2 data-n="07">음성과 언어는 어디서 바꾸나요?</h2><div>
+<p>톱니바퀴를 누르고 <strong>언어와 몰입도</strong>를 선택하세요. 음성, 주문 글자, 계산대의 언어를 각각 설정할 수 있어요. 설정에서 <strong>음성</strong> 음량도 확인하세요. 기본 음성은 오프라인에서도 들을 수 있어요.</p>
+</div></section>
+</div>
+<aside><h2>도움이 더 필요하신가요?</h2>
+<p><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p>
+<p>기기 모델, 게임 버전, 식당, 스테이지 번호와 사용 언어를 알려 주세요. TestFlight에서도 의견을 보낼 수 있어요. 전송 코드, 비밀번호, 결제 정보는 절대 보내지 마세요.</p>
+</aside>
+<footer><span>Mémo Bistro · Bastien Landry</span><a href="https://bastienlandry1.github.io/chessmind-privacy-policy/memo-bistro.html#en">개인정보 처리방침(영어)</a><a href="#ko">맨 위로 ↑</a></footer>
+</article>
+<article lang="zh-Hans">
+<header><div class="txt"><span class="kicker">Mémo Bistro · iPhone &amp; iPad</span>
+<h1>游戏帮助</h1>
+<p>忘了客人的点单，或想恢复购买？请保留已安装的游戏，以免丢失本地档案。</p>
+<p class="contact"><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p></div>
+<svg class="mug" aria-hidden="true" viewBox="0 0 200 200"><use href="#coffee"/></svg></header>
+<div class="paper">
+<section><h2 data-n="01">怎样记住每位客人的点单？</h2><div>
+<p>在禅模式中，从左边的客人开始，每次都按同一方向绕桌记忆。把每位客人的一个面部特征和点的菜联系起来。到收银台后，按座位顺序回想。熟练后可以试试同时记两桌。</p>
+</div></section>
+<section><h2 data-n="02">怎样再听一遍点单？</h2><div>
+<p>在桌边轻点“<strong>重听</strong>”，再点客人头顶的箭头或客人的脸。确认前先看看选对了人没有。取消不会消耗重听次数。</p>
+</div></section>
+<section><h2 data-n="03">没有出错，为什么满意度不到 100%？</h2><div>
+<p>在限时关卡中，客人一落座，耐心就会开始下降。每桌最后一道菜上齐时，系统会记下该桌每位客人剩余的耐心，再取所有客人的平均值。留意进度条，优先给最着急的一桌上齐菜。轻点账单上的“<strong>满意度</strong>”即可查看详情。</p>
+</div></section>
+<section><h2 data-n="04">“完整旅程”能解锁什么？</h2><div>
+<p>巴黎咖啡馆的前 10 关免费。一次购买即可为设备上的所有档案增加 200 关。解锁新餐厅仍需星星。要开启第二家餐厅，请先通过第 10 关，并在第一家咖啡馆累计获得至少 18 颗星。</p>
+</div></section>
+<section><h2 data-n="05">如何恢复购买？</h2><div>
+<p>请连接网络，确认 App Store 使用的是购买时的账户。在主界面轻点“<strong>完整旅程</strong>”，再选“<strong>恢复购买</strong>”。如果没有显示价格，请检查网络并轻点“<strong>刷新</strong>”。恢复购买不会恢复游戏进度。</p>
+</div></section>
+<section><h2 data-n="06">换设备时如何转移进度？</h2><div>
+<p>在旧设备的主界面轻点档案，依次选择“<strong>本地档案</strong>”→“<strong>转移</strong>”→“<strong>复制我的代码</strong>”。在新设备上选择空位，依次选择“<strong>转移</strong>”→“<strong>粘贴代码</strong>”，核对摘要后再确认。每个档案都要单独转移。代码不含正在进行的关卡和购买记录。请勿与他人分享代码。</p>
+</div></section>
+<section><h2 data-n="07">如何调整语音和语言？</h2><div>
+<p>轻点齿轮图标，打开“<strong>语言与沉浸模式</strong>”。语音、点单文字和收银台可以分别设置语言。也请检查设置中的“<strong>语音</strong>”音量。游戏自带的语音可以离线播放。</p>
+</div></section>
+</div>
+<aside><h2>需要更多帮助？</h2>
+<p><a href="mailto:bastien112@hotmail.fr">bastien112@hotmail.fr</a></p>
+<p>请注明设备型号、游戏版本、餐厅、关卡和使用的语言。如果你在使用 TestFlight，也可以通过它反馈。请勿提供转移代码、密码或付款信息。</p>
+</aside>
+<footer><span>Mémo Bistro · Bastien Landry</span><a href="https://bastienlandry1.github.io/chessmind-privacy-policy/memo-bistro.html#en">隐私政策（英文）</a><a href="#zh">返回顶部 ↑</a></footer>
+</article>
+</main>
+</div>
+</body>
+</html>
